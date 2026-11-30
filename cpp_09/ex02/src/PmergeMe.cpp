@@ -67,6 +67,41 @@ PmergeMe::PmergeMe(int argc, char** argv)
     // std::cout << std::endl;
 }
 
+std::vector<int> PmergeMe::insertionOrder(int smaller_size)
+{
+    std::vector<int>    insert_order;
+    int                 curr = 1;
+    int                 prev = 1;
+    int                 next;
+
+    std::cout << smaller_size << std::endl;
+    //I'm starting at i=1 because I've added the smallest number already
+    for (int i = 1; i < smaller_size; i++)
+    {
+        next = curr + (2 * prev);
+        if (next <= smaller_size)
+        {
+            for (int j = next; j > curr; j--)
+                insert_order.push_back(j);
+        }
+        else
+        {
+            for (int j = smaller_size; j > curr; j--)
+                insert_order.push_back(j);
+        }
+        prev = curr;
+        curr = next;
+    }
+    std::cout << "insertion order: ";
+    for (std::vector<int>::const_iterator it = insert_order.begin(); it != insert_order.end(); ++it)
+    {
+        std::cout << *it << " ";
+    }
+    std::cout << std::endl;
+    return (insert_order);
+}
+
+
 std::vector<int> PmergeMe::sortVector(std::vector<int> &idxs_to_order)
 {
     int                 vec_size = idxs_to_order.size();
@@ -103,8 +138,7 @@ std::vector<int> PmergeMe::sortVector(std::vector<int> &idxs_to_order)
     }
     for (std::vector<int>::size_type i = 0; i < bigger.size(); i++) 
         lookup_partners[bigger[i]] = smaller[i];
-    if (odd_one_out != -1)
-        lookup_partners[lookup_partners.size() - 1] = odd_one_out;
+
 
     // for (std::vector<int>::const_iterator it = bigger.begin(); it != bigger.end(); ++it)
     // {
@@ -113,9 +147,16 @@ std::vector<int> PmergeMe::sortVector(std::vector<int> &idxs_to_order)
     // std::cout << std::endl;
     std::vector<int>    ordered_bigger = sortVector(bigger);
     std::vector<int>    final_chain(ordered_bigger);
+    std::vector<int>    ordered_smaller;
 
+    for(int i = 0, bigger_size = ordered_bigger.size(); i < bigger_size; i++)
+    {
+        ordered_smaller.push_back(lookup_partners[ordered_bigger[i]]);
+    }
+    if (odd_one_out != -1)
+        ordered_smaller.push_back(odd_one_out);
     //the smaller partner of the smallest big is smaller than all bigs, so it goes at the beginning
-    final_chain.insert(final_chain.begin(), lookup_partners[ordered_bigger[0]]);
+    final_chain.insert(final_chain.begin(), ordered_smaller[0]);
 
     for (std::vector<int>::const_iterator it = final_chain.begin(); it != final_chain.end(); ++it)
     {
@@ -123,6 +164,9 @@ std::vector<int> PmergeMe::sortVector(std::vector<int> &idxs_to_order)
     }
     std::cout << std::endl;
     //START HERE!!!!
+    std::vector<int>    insert_order = insertionOrder(ordered_smaller.size());
+
+    
     //get jacobsthal number to start inserting
     //make sure it stops before the previous number
     //recheck what happens with the numbers after the last jacobsthal

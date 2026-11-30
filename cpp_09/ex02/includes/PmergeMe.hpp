@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   PmergeMe.hpp                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: cbuzzini <cbuzzini@student.42berlin.de>    +#+  +:+       +#+        */
+/*   By: cbuzzini <cbuzzini@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 11:36:19 by cbuzzini          #+#    #+#             */
-/*   Updated: 2026/11/25 15:51:01 by cbuzzini         ###   ########.fr       */
+/*   Updated: 2026/11/30 14:03:03 by cbuzzini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,8 @@ class PmergeMe
 
         PmergeMe(void);
         std::vector<int> sortVector(std::vector<int> &idxs_to_order);
+        std::vector<int> insertionOrder(int smaller_size);
+
     
     public:
         PmergeMe(int argc, char** argv);
