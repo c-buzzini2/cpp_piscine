@@ -92,14 +92,24 @@ std::vector<int> PmergeMe::insertionOrder(int smaller_size)
         prev = curr;
         curr = next;
     }
-    std::cout << "insertion order: ";
-    for (std::vector<int>::const_iterator it = insert_order.begin(); it != insert_order.end(); ++it)
-    {
-        std::cout << *it << " ";
-    }
-    std::cout << std::endl;
+    // std::cout << "insertion order: ";
+    // for (std::vector<int>::const_iterator it = insert_order.begin(); it != insert_order.end(); ++it)
+    // {
+    //     std::cout << *it << " ";
+    // }
+    // std::cout << std::endl;
     return (insert_order);
 }
+
+void PmergeMe::binaryInsertion(std::vector<int> &vec, int idx)
+{
+    // START HERE!!!!
+    //REMEMBER THAT I'M RECEIVING A LOSER'S INDEX AND SHOULD ONLY SEARCH UP TO 
+    // ITS WINNER. FOR THIS, I USE ORDERED BIGGER, SINCE FINAL CHAIN IS ALREADY MIXED UP
+    //REMEMBER TO CHECK BOUNDS BECAUSE THE ODD ONE OUT WONT HAVE
+    //A CORRESPONDING WINNER
+}
+
 
 
 std::vector<int> PmergeMe::sortVector(std::vector<int> &idxs_to_order)
@@ -165,15 +175,17 @@ std::vector<int> PmergeMe::sortVector(std::vector<int> &idxs_to_order)
     std::cout << std::endl;
     //START HERE!!!!
     std::vector<int>    insert_order = insertionOrder(ordered_smaller.size());
+    for (int i = 0, si = insert_order.size(); i < si; i++)
+    {
+        if (ordered_smaller[insert_order[i]] != -1)
+            binaryInsertion(final_chain, ordered_smaller[insert_order[i] - 1]);
+    }
 
-    
-    //get jacobsthal number to start inserting
-    //make sure it stops before the previous number
-    //recheck what happens with the numbers after the last jacobsthal
-    //i think they also use binary search
-    //but probably after the biggest of the highest jacobsthal small
-
-
+    for (std::vector<int>::const_iterator it = final_chain.begin(); it != final_chain.end(); ++it)
+    {
+        std::cout << *it << " ";
+    }
+    std::cout << std::endl;
     return (final_chain);
 }
 
