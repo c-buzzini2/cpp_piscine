@@ -14,6 +14,8 @@
 #include <exception>
 #include <sstream>
 #include <limits>
+#include <ctime>
+#include <iomanip>
 
 PmergeMe::PmergeMe(void)
 {
@@ -43,7 +45,7 @@ PmergeMe::PmergeMe(int argc, char** argv)
     for (int i = 1; i < argc; i++)
     {
         std::string         nb_string = static_cast<std::string>(argv[i]);
-        double				nb;
+        int 				nb;
         std::istringstream	ss(nb_string);
 
         if (!(ss >> nb) || nb > std::numeric_limits<int>::max())
@@ -75,7 +77,7 @@ std::vector<int> PmergeMe::insertionOrder(int smaller_size)
     int                 next;
 
     //I'm starting at i=1 because I've added the smallest number already
-    for (int i = 1; i < smaller_size; i++)
+    while (curr < smaller_size)
     {
         next = curr + (2 * prev);
         if (next <= smaller_size)
@@ -161,12 +163,6 @@ std::vector<int> PmergeMe::sortVector(std::vector<int> &idxs_to_order)
     for (std::vector<int>::size_type i = 0; i < bigger.size(); i++) 
         lookup_partners[bigger[i]] = smaller[i];
 
-
-    // for (std::vector<int>::const_iterator it = bigger.begin(); it != bigger.end(); ++it)
-    // {
-    //     std::cout << *it << " ";
-    // }
-    // std::cout << std::endl;
     std::vector<int>    ordered_bigger = sortVector(bigger);
     std::vector<int>    final_chain(ordered_bigger);
     std::vector<int>    ordered_smaller;
@@ -180,12 +176,6 @@ std::vector<int> PmergeMe::sortVector(std::vector<int> &idxs_to_order)
     //the smaller partner of the smallest big is smaller than all bigs, so it goes at the beginning
     final_chain.insert(final_chain.begin(), ordered_smaller[0]);
 
-    for (std::vector<int>::const_iterator it = final_chain.begin(); it != final_chain.end(); ++it)
-    {
-        std::cout << *it << " ";
-    }
-    std::cout << std::endl;
-    //START HERE!!!!
     std::vector<int>    insert_order = insertionOrder(ordered_smaller.size());
     for (int i = 0, si = insert_order.size(); i < si; i++)
     {
@@ -211,23 +201,6 @@ std::vector<int> PmergeMe::sortVector(std::vector<int> &idxs_to_order)
         binaryInsertion(final_chain, idx_to_insert,vec_values[idx_to_insert],
                         upper_bound);
     }
-        // int idx_to_insert = ordered_smaller[insert_order[i] - 1];
-        // if (idx_to_insert != -1)
-        // {
-
-        //    // binaryInsertion(final_chain, idx_to_insert, vec_values[idx_to_insert], 
-        //  //               insert_order[i] - 1 < static_cast<int>(ordered_bigger.size())? insert_order[i] : final_chain.size() - 1);
-        // }
-    for (std::vector<int>::const_iterator it = final_chain.begin(); it != final_chain.end(); ++it)
-    {
-        std::cout << *it << " ";
-    }
-    std::cout << std::endl;
-    for (std::vector<int>::const_iterator it = final_chain.begin(); it != final_chain.end(); ++it)
-    {
-        std::cout << vec_values[*it] << " ";
-    }
-    std::cout << std::endl;
     return (final_chain);
 }
 
@@ -235,11 +208,44 @@ std::vector<int> PmergeMe::sortVector(std::vector<int> &idxs_to_order)
 void PmergeMe::run(void)
 {
     //track time
-    int                 vec_size = vec_values.size();
-    std::vector<int>    idxs_to_order(vec_size);
-    for (int i = 0; i < vec_size; i++)
+    int                 range_size = vec_values.size();
+    std::vector<int>    idxs_to_order(range_size);
+    for (int i = 0; i < range_size; i++)
         idxs_to_order[i] = i;
-    sortVector(idxs_to_order);
+    
+    std::clock_t start = std::clock();
+    std::vector<int> sorted_vec_idx = sortVector(idxs_to_order);
+    std::clock_t end = std::clock();
+    double time_vec = static_cast<double>(end - start)
+                     / CLOCKS_PER_SEC * 1000000.0;
+    
+    // start = std::clock();
+    // std::deque<int> sorted_idxs_dq = sortDeque(idxs_to_order);
+    // end = std::clock();
+    // double time_deq = static_cast<double>(end - start)
+    //                  / CLOCKS_PER_SEC * 1000000.0;
+
+    std::cout << "Before: ";
+    for (std::vector<int>::const_iterator it = vec_values.begin(); it != vec_values.end(); ++it)
+    {
+        std::cout << *it << " ";
+    }
+    std::cout << std::endl;
+    std::cout << "After: ";//in this loop, compare with deque sorting, if both have
+    //the same result
+    for (std::vector<int>::const_iterator it = sorted_vec_idx.begin(); it != sorted_vec_idx.end(); ++it)
+    {
+        std::cout << vec_values[*it] << " ";
+    }
+    std::cout << std::endl;
+
+    std::cout << "Time to process a range of " << range_size
+              << " elements with std::vector : " << time_vec << " us" << std::endl;
+    
+    std::cout << "Time to process a range of "
+              << range_size
+              << " elements with std::deque : ";
+    //           << time_deq << " us" << std::endl;
 
 }
 
