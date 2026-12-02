@@ -74,7 +74,6 @@ std::vector<int> PmergeMe::insertionOrder(int smaller_size)
     int                 prev = 1;
     int                 next;
 
-    std::cout << smaller_size << std::endl;
     //I'm starting at i=1 because I've added the smallest number already
     for (int i = 1; i < smaller_size; i++)
     {
@@ -101,13 +100,26 @@ std::vector<int> PmergeMe::insertionOrder(int smaller_size)
     return (insert_order);
 }
 
-void PmergeMe::binaryInsertion(std::vector<int> &vec, int idx)
+void PmergeMe::binaryInsertion(std::vector<int> &final_chain, int idx_to_insert,
+                            int nb_to_compare, int idx_corresponding_big)
 {
-    // START HERE!!!!
-    //REMEMBER THAT I'M RECEIVING A LOSER'S INDEX AND SHOULD ONLY SEARCH UP TO 
-    // ITS WINNER. FOR THIS, I USE ORDERED BIGGER, SINCE FINAL CHAIN IS ALREADY MIXED UP
-    //REMEMBER TO CHECK BOUNDS BECAUSE THE ODD ONE OUT WONT HAVE
-    //A CORRESPONDING WINNER
+    int max = idx_corresponding_big;
+    int min = 0;
+    
+    while (min != max)
+    {
+        int mid = min + (max - min) / 2;
+        if (nb_to_compare == vec_values[final_chain[mid]])
+        {
+            final_chain.insert(final_chain.begin() + mid, idx_to_insert);
+            return;
+        }
+        else if (nb_to_compare < vec_values[final_chain[mid]])
+            max = mid;
+        else
+            min = mid + 1;
+    }
+    final_chain.insert(final_chain.begin() + min, idx_to_insert);
 }
 
 
@@ -177,13 +189,43 @@ std::vector<int> PmergeMe::sortVector(std::vector<int> &idxs_to_order)
     std::vector<int>    insert_order = insertionOrder(ordered_smaller.size());
     for (int i = 0, si = insert_order.size(); i < si; i++)
     {
-        if (ordered_smaller[insert_order[i]] != -1)
-            binaryInsertion(final_chain, ordered_smaller[insert_order[i] - 1]);
-    }
+        int pos_in_pend = insert_order[i] - 1;
+        int idx_to_insert = ordered_smaller[pos_in_pend];
+        int upper_bound;
 
+        if (pos_in_pend == 0)
+            continue;
+
+        if (pos_in_pend < static_cast<int>(ordered_bigger.size()))
+        {
+            int partner = ordered_bigger[pos_in_pend];
+
+            upper_bound = std::find(final_chain.begin(),
+                                    final_chain.end(),
+                                    partner) - final_chain.begin();
+        }
+        else
+        {
+            upper_bound = final_chain.size();
+        }
+        binaryInsertion(final_chain, idx_to_insert,vec_values[idx_to_insert],
+                        upper_bound);
+    }
+        // int idx_to_insert = ordered_smaller[insert_order[i] - 1];
+        // if (idx_to_insert != -1)
+        // {
+
+        //    // binaryInsertion(final_chain, idx_to_insert, vec_values[idx_to_insert], 
+        //  //               insert_order[i] - 1 < static_cast<int>(ordered_bigger.size())? insert_order[i] : final_chain.size() - 1);
+        // }
     for (std::vector<int>::const_iterator it = final_chain.begin(); it != final_chain.end(); ++it)
     {
         std::cout << *it << " ";
+    }
+    std::cout << std::endl;
+    for (std::vector<int>::const_iterator it = final_chain.begin(); it != final_chain.end(); ++it)
+    {
+        std::cout << vec_values[*it] << " ";
     }
     std::cout << std::endl;
     return (final_chain);

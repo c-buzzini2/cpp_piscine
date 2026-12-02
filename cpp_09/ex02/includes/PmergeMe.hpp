@@ -6,7 +6,7 @@
 /*   By: cbuzzini <cbuzzini@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 11:36:19 by cbuzzini          #+#    #+#             */
-/*   Updated: 2026/11/30 16:13:33 by cbuzzini         ###   ########.fr       */
+/*   Updated: 2026/12/02 11:07:06 by cbuzzini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,8 @@ class PmergeMe
         PmergeMe(void);
         std::vector<int>	sortVector(std::vector<int> &idxs_to_order);
         std::vector<int>	insertionOrder(int smaller_size);
-        void				binaryInsertion(std::vector<int> &vec, int idx);
+        void				binaryInsertion(std::vector<int> &final_chain, int idx_to_insert,
+											int nb_to_compare, int idx_corresponding_big);
     
     public:
         PmergeMe(int argc, char** argv);
