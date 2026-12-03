@@ -16,6 +16,7 @@
 #include <limits>
 #include <ctime>
 #include <iomanip>
+#include <algorithm>
 
 PmergeMe::PmergeMe(void)
 {
