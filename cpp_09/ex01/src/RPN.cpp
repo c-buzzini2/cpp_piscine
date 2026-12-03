@@ -3,16 +3,17 @@
 /*                                                        :::      ::::::::   */
 /*   RPN.cpp                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: cbuzzini <cbuzzini@student.42lisboa.com    +#+  +:+       +#+        */
+/*   By: cbuzzini <cbuzzini@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/14 11:43:07 by cbuzzini          #+#    #+#             */
-/*   Updated: 2026/11/08 10:27:16 by cbuzzini         ###   ########.fr       */
+/*   Updated: 2026/12/03 16:32:46 by cbuzzini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "RPN.hpp"
 #include <exception>
 #include <sstream>
+#include <limits>
 
 RPN::RPN(void)
 {
@@ -66,26 +67,28 @@ void RPN::run(std::string expr)
                 switch (token[0]) 
                 {
                     case '+':
-                        result = a + b;
+                        result = static_cast<long>(a) + b;
                         break;
                     case '-': 
-                        result = a - b;
+                        result = static_cast<long>(a) - b;
                         break;
                     case '*':
-                        result = a * b;
+                        result = static_cast<long>(a) * b;
                         break;
                     case '/':
                         if (b == 0) 
                             throw (std::runtime_error("Division by zero"));
-                        result = a / b;
+                        result = static_cast<long>(a) / b;
                         break;                    
-                    default:
-                            throw (std::runtime_error("Invalid operator"));
                 }
+                if (result > std::numeric_limits<int>::max() || result < std::numeric_limits<int>::min())
+                    throw std::runtime_error("Integer overflow");
                 stk.push(result);
             }
 	    }
-    }
+        else
+            throw (std::runtime_error("Invalid operator"));
+    }  
     if (stk.size() == 1)
         std::cout << stk.top() << std::endl;
     else
