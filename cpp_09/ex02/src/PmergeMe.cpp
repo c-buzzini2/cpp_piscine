@@ -83,12 +83,6 @@ std::vector<int> PmergeMe::insertionOrder(int smaller_size)
         prev = curr;
         curr = next;
     }
-    // std::cout << "insertion order: ";
-    // for (std::vector<int>::const_iterator it = insert_order.begin(); it != insert_order.end(); ++it)
-    // {
-    //     std::cout << *it << " ";
-    // }
-    // std::cout << std::endl;
     return (insert_order);
 }
 
@@ -113,8 +107,6 @@ void PmergeMe::binaryInsertion(std::vector<int> &final_chain, int idx_to_insert,
     }
     final_chain.insert(final_chain.begin() + min, idx_to_insert);
 }
-
-
 
 std::vector<int> PmergeMe::sortVector(std::vector<int> &idxs_to_order)
 {
@@ -307,7 +299,7 @@ std::deque<int> PmergeMe::sortDeque(std::deque<int> &idxs_to_order)
             int partner = ordered_bigger[pos_in_pend];
 
             upper_bound = std::find(final_chain.begin(), final_chain.end(),
-                                    partner) - final_chain.begin();//do I need this minus here?
+                                    partner) - final_chain.begin();
         }
         else
         {
